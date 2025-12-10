@@ -1,0 +1,1129 @@
+<!DOCTYPE html>
+<html lang="zh-CN">
+
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>云商汇 - 电商信息共享平台</title>
+    <link rel="stylesheet" href="css/style.css">
+    <link rel="stylesheet" href="css/components.css">
+    <link rel="stylesheet" href="css/animations.css">
+    <link rel="stylesheet" href="css/pages.css">
+    <link rel="stylesheet" href="css/advanced.css">
+    <link href="https://fonts.googleapis.com/css2?family=Inter:wght@300;400;500;600;700;800&display=swap"
+        rel="stylesheet">
+    <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.4.0/css/all.min.css">
+    <script src="https://cdn.jsdelivr.net/npm/chart.js"></script>
+    <script src="https://cdn.jsdelivr.net/npm/particles.js@2.0.0/particles.min.js"></script>
+</head>
+
+<body>
+    <!-- 粒子背景 -->
+    <div id="particles-js"></div>
+
+    <!-- 加载动画 -->
+    <div class="loader-wrapper" id="loader">
+        <div class="loader">
+            <div class="loader-ring"></div>
+            <div class="loader-ring"></div>
+            <div class="loader-ring"></div>
+            <span class="loader-text">云商汇</span>
+        </div>
+    </div>
+
+    <!-- 导航栏 -->
+    <nav class="navbar" id="navbar">
+        <div class="nav-container">
+            <div class="nav-logo">
+                <div class="logo-icon">
+                    <i class="fas fa-cloud"></i>
+                    <i class="fas fa-exchange-alt"></i>
+                </div>
+                <span class="logo-text">云商汇</span>
+                <span class="logo-badge">Enterprise</span>
+            </div>
+
+            <ul class="nav-menu">
+                <li class="nav-item"><a href="#home" class="nav-link active">首页</a></li>
+                <li class="nav-item"><a href="#dashboard" class="nav-link">数据中心</a></li>
+                <li class="nav-item"><a href="#sharing" class="nav-link">信息共享</a></li>
+                <li class="nav-item"><a href="#analytics" class="nav-link">智能分析</a></li>
+                <li class="nav-item"><a href="#partners" class="nav-link">合作伙伴</a></li>
+            </ul>
+
+            <div class="nav-actions">
+                <div class="search-box">
+                    <i class="fas fa-search"></i>
+                    <input type="text" placeholder="搜索平台、商品、数据...">
+                </div>
+                <div class="notification-bell">
+                    <i class="fas fa-bell"></i>
+                    <span class="notification-badge">5</span>
+                </div>
+                <div class="user-profile">
+                    <img src="https://api.dicebear.com/7.x/avataaars/svg?seed=admin" alt="用户头像">
+                    <span>管理员</span>
+                    <i class="fas fa-chevron-down"></i>
+                </div>
+            </div>
+
+            <div class="nav-toggle" id="navToggle">
+                <span></span>
+                <span></span>
+                <span></span>
+            </div>
+        </div>
+    </nav>
+
+    <!-- 主页英雄区 -->
+    <section class="hero" id="home">
+        <div class="hero-content">
+            <div class="hero-badge">
+                <i class="fas fa-rocket"></i>
+                <span>双11大促专属通道已开启</span>
+            </div>
+            <h1 class="hero-title">
+                <span class="gradient-text">电商信息共享</span>
+                <br>新时代平台
+            </h1>
+            <p class="hero-subtitle">
+                连接京东、淘宝、拼多多等头部电商平台，实现流量互通、商品信息共享、
+                <br>智能策略优化，助力双11等大促期间的协同作战
+            </p>
+            <div class="hero-buttons">
+                <button class="btn btn-primary btn-glow">
+                    <i class="fas fa-play"></i>
+                    立即体验
+                </button>
+                <button class="btn btn-secondary">
+                    <i class="fas fa-book"></i>
+                    了解更多
+                </button>
+            </div>
+            <div class="hero-stats">
+                <div class="stat-item">
+                    <span class="stat-number" data-count="156">0</span>
+                    <span class="stat-label">合作平台</span>
+                </div>
+                <div class="stat-item">
+                    <span class="stat-number" data-count="2.8">0</span>
+                    <span class="stat-suffix">亿+</span>
+                    <span class="stat-label">日均数据交换</span>
+                </div>
+                <div class="stat-item">
+                    <span class="stat-number" data-count="99.99">0</span>
+                    <span class="stat-suffix">%</span>
+                    <span class="stat-label">系统可用性</span>
+                </div>
+            </div>
+        </div>
+        <div class="hero-visual">
+            <div class="floating-cards">
+                <div class="platform-card jd">
+                    <img src="https://img10.360buyimg.com/img/jfs/t1/346074/6/4118/8195/68c92b91F1dc4cd05/32f8deaab0e08085.png" alt="京东">
+                    <span>京东</span>
+                    <div class="card-status online">在线</div>
+                </div>
+                <div class="platform-card taobao">
+                    <img src="https://img.icons8.com/color/96/taobao.png" alt="淘宝">
+                    <span>淘宝</span>
+                    <div class="card-status online">在线</div>
+                </div>
+                <div class="platform-card pdd">
+                    <img src="https://www.pinduoduo.com/favicon.png" alt="拼多多">
+                    <span>拼多多</span>
+                    <div class="card-status online">在线</div>
+                </div>
+            </div>
+            <div class="connection-lines">
+                <svg viewBox="0 0 400 300">
+                    <defs>
+                        <linearGradient id="lineGradient" x1="0%" y1="0%" x2="100%" y2="0%">
+                            <stop offset="0%" style="stop-color:#667eea;stop-opacity:1" />
+                            <stop offset="100%" style="stop-color:#764ba2;stop-opacity:1" />
+                        </linearGradient>
+                    </defs>
+                    <path class="connection-path" d="M50,150 Q200,50 350,150" />
+                    <path class="connection-path" d="M50,150 Q200,250 350,150" />
+                    <path class="connection-path" d="M200,50 L200,250" />
+                </svg>
+            </div>
+            <div class="center-hub">
+                <div class="hub-ring"></div>
+                <div class="hub-ring"></div>
+                <div class="hub-ring"></div>
+                <div class="hub-core">
+                    <i class="fas fa-cloud"></i>
+                </div>
+            </div>
+        </div>
+    </section>
+</body>
+
+</html>
+
+
+<!-- 实时数据仪表盘 -->
+<section class="dashboard" id="dashboard">
+    <div class="section-header">
+        <span class="section-tag">实时监控</span>
+        <h2 class="section-title">数据中心</h2>
+        <p class="section-desc">全方位监控各平台数据流动，实时掌握共享状态</p>
+    </div>
+
+    <div class="dashboard-grid">
+        <!-- 实时流量卡片 -->
+        <div class="dashboard-card traffic-card glass-card">
+            <div class="card-header">
+                <h3><i class="fas fa-chart-line"></i> 实时流量监控</h3>
+                <div class="card-actions">
+                    <button class="btn-icon"><i class="fas fa-expand"></i></button>
+                    <button class="btn-icon"><i class="fas fa-ellipsis-v"></i></button>
+                </div>
+            </div>
+            <div class="card-body">
+                <canvas id="trafficChart"></canvas>
+            </div>
+            <div class="card-footer">
+                <div class="traffic-stats">
+                    <div class="traffic-stat">
+                        <span class="label">当前QPS</span>
+                        <span class="value pulse">1,234,567</span>
+                    </div>
+                    <div class="traffic-stat">
+                        <span class="label">峰值QPS</span>
+                        <span class="value">2,456,789</span>
+                    </div>
+                    <div class="traffic-stat up">
+                        <span class="label">较昨日</span>
+                        <span class="value"><i class="fas fa-arrow-up"></i> 23.5%</span>
+                    </div>
+                </div>
+            </div>
+        </div>
+
+        <!-- 平台状态卡片 -->
+        <div class="dashboard-card platform-status-card glass-card">
+            <div class="card-header">
+                <h3><i class="fas fa-server"></i> 平台连接状态</h3>
+                <span class="status-badge all-online">全部在线</span>
+            </div>
+            <div class="card-body">
+                <div class="platform-list">
+                    <div class="platform-item">
+                        <div class="platform-info">
+                            <img src="https://img.icons8.com/color/48/jd.png" alt="京东">
+                            <div class="platform-details">
+                                <span class="name">京东商城</span>
+                                <span class="api">api.jd.com</span>
+                            </div>
+                        </div>
+                        <div class="platform-metrics">
+                            <div class="metric">
+                                <span class="label">延迟</span>
+                                <span class="value good">12ms</span>
+                            </div>
+                            <div class="metric">
+                                <span class="label">成功率</span>
+                                <span class="value">99.98%</span>
+                            </div>
+                        </div>
+                        <div class="status-indicator online"></div>
+                    </div>
+                    <div class="platform-item">
+                        <div class="platform-info">
+                            <img src="https://img.icons8.com/color/48/taobao.png" alt="淘宝">
+                            <div class="platform-details">
+                                <span class="name">淘宝天猫</span>
+                                <span class="api">api.taobao.com</span>
+                            </div>
+                        </div>
+                        <div class="platform-metrics">
+                            <div class="metric">
+                                <span class="label">延迟</span>
+                                <span class="value good">8ms</span>
+                            </div>
+                            <div class="metric">
+                                <span class="label">成功率</span>
+                                <span class="value">99.99%</span>
+                            </div>
+                        </div>
+                        <div class="status-indicator online"></div>
+                    </div>
+                    <div class="platform-item">
+                        <div class="platform-info">
+                            <img src="https://img.icons8.com/color/48/pinduoduo.png" alt="拼多多">
+                            <div class="platform-details">
+                                <span class="name">拼多多</span>
+                                <span class="api">api.pinduoduo.com</span>
+                            </div>
+                        </div>
+                        <div class="platform-metrics">
+                            <div class="metric">
+                                <span class="label">延迟</span>
+                                <span class="value warning">45ms</span>
+                            </div>
+                            <div class="metric">
+                                <span class="label">成功率</span>
+                                <span class="value">99.95%</span>
+                            </div>
+                        </div>
+                        <div class="status-indicator online"></div>
+                    </div>
+                    <div class="platform-item">
+                        <div class="platform-info">
+                            <img src="https://img.icons8.com/color/48/amazon.png" alt="亚马逊">
+                            <div class="platform-details">
+                                <span class="name">亚马逊中国</span>
+                                <span class="api">api.amazon.cn</span>
+                            </div>
+                        </div>
+                        <div class="platform-metrics">
+                            <div class="metric">
+                                <span class="label">延迟</span>
+                                <span class="value good">15ms</span>
+                            </div>
+                            <div class="metric">
+                                <span class="label">成功率</span>
+                                <span class="value">99.97%</span>
+                            </div>
+                        </div>
+                        <div class="status-indicator online"></div>
+                    </div>
+                </div>
+            </div>
+        </div>
+
+        <!-- 数据交换统计 -->
+        <div class="dashboard-card exchange-card glass-card">
+            <div class="card-header">
+                <h3><i class="fas fa-exchange-alt"></i> 数据交换统计</h3>
+                <select class="time-selector">
+                    <option>今日</option>
+                    <option>本周</option>
+                    <option>本月</option>
+                </select>
+            </div>
+            <div class="card-body">
+                <div class="exchange-stats">
+                    <div class="exchange-stat">
+                        <div class="stat-icon"><i class="fas fa-database"></i></div>
+                        <div class="stat-info">
+                            <span class="stat-value">2.8亿</span>
+                            <span class="stat-label">数据条目</span>
+                        </div>
+                        <div class="stat-trend up">+15.3%</div>
+                    </div>
+                    <div class="exchange-stat">
+                        <div class="stat-icon"><i class="fas fa-box"></i></div>
+                        <div class="stat-info">
+                            <span class="stat-value">1,256万</span>
+                            <span class="stat-label">商品同步</span>
+                        </div>
+                        <div class="stat-trend up">+8.7%</div>
+                    </div>
+                    <div class="exchange-stat">
+                        <div class="stat-icon"><i class="fas fa-users"></i></div>
+                        <div class="stat-info">
+                            <span class="stat-value">890万</span>
+                            <span class="stat-label">用户画像</span>
+                        </div>
+                        <div class="stat-trend up">+12.1%</div>
+                    </div>
+                    <div class="exchange-stat">
+                        <div class="stat-icon"><i class="fas fa-tags"></i></div>
+                        <div class="stat-info">
+                            <span class="stat-value">45.6万</span>
+                            <span class="stat-label">价格更新</span>
+                        </div>
+                        <div class="stat-trend down">-2.3%</div>
+                    </div>
+                </div>
+            </div>
+        </div>
+
+        <!-- 地理分布图 -->
+        <div class="dashboard-card geo-card glass-card">
+            <div class="card-header">
+                <h3><i class="fas fa-globe-asia"></i> 流量地理分布</h3>
+            </div>
+            <div class="card-body">
+                <div class="china-map" id="chinaMap">
+                    <div class="map-point beijing" data-city="北京" data-value="23.5%">
+                        <div class="point-pulse"></div>
+                    </div>
+                    <div class="map-point shanghai" data-city="上海" data-value="18.2%">
+                        <div class="point-pulse"></div>
+                    </div>
+                    <div class="map-point guangzhou" data-city="广州" data-value="15.8%">
+                        <div class="point-pulse"></div>
+                    </div>
+                    <div class="map-point shenzhen" data-city="深圳" data-value="12.3%">
+                        <div class="point-pulse"></div>
+                    </div>
+                    <div class="map-point hangzhou" data-city="杭州" data-value="10.5%">
+                        <div class="point-pulse"></div>
+                    </div>
+                </div>
+                <div class="geo-legend">
+                    <div class="legend-item"><span class="dot high"></span> 高流量区域</div>
+                    <div class="legend-item"><span class="dot medium"></span> 中流量区域</div>
+                    <div class="legend-item"><span class="dot low"></span> 低流量区域</div>
+                </div>
+            </div>
+        </div>
+    </div>
+</section>
+
+
+<!-- 信息共享中心 -->
+<section class="sharing-center" id="sharing">
+    <div class="section-header">
+        <span class="section-tag">核心功能</span>
+        <h2 class="section-title">信息共享中心</h2>
+        <p class="section-desc">一站式管理商品、库存、价格、促销等核心数据的跨平台共享</p>
+    </div>
+
+    <div class="sharing-tabs">
+        <button class="tab-btn active" data-tab="products">
+            <i class="fas fa-box-open"></i>
+            商品信息
+        </button>
+        <button class="tab-btn" data-tab="inventory">
+            <i class="fas fa-warehouse"></i>
+            库存同步
+        </button>
+        <button class="tab-btn" data-tab="pricing">
+            <i class="fas fa-tag"></i>
+            价格策略
+        </button>
+        <button class="tab-btn" data-tab="promotion">
+            <i class="fas fa-percent"></i>
+            促销活动
+        </button>
+        <button class="tab-btn" data-tab="traffic">
+            <i class="fas fa-chart-area"></i>
+            流量共享
+        </button>
+    </div>
+
+    <!-- 商品信息面板 -->
+    <div class="tab-content active" id="products">
+        <div class="sharing-panel">
+            <div class="panel-sidebar">
+                <div class="filter-section">
+                    <h4>数据筛选</h4>
+                    <div class="filter-group">
+                        <label>来源平台</label>
+                        <div class="checkbox-group">
+                            <label class="checkbox"><input type="checkbox" checked> 京东</label>
+                            <label class="checkbox"><input type="checkbox" checked> 淘宝</label>
+                            <label class="checkbox"><input type="checkbox" checked> 拼多多</label>
+                            <label class="checkbox"> 亚马逊</label>
+                        </div>
+                    </div>
+                    <div class="filter-group">
+                        <label>商品类目</label>
+                        <select class="filter-select">
+                            <option>全部类目</option>
+                            <option>数码电子</option>
+                            <option>服装鞋帽</option>
+                            <option>家居生活</option>
+                            <option>美妆个护</option>
+                            <option>食品饮料</option>
+                        </select>
+                    </div>
+                    <div class="filter-group">
+                        <label>更新时间</label>
+                        <select class="filter-select">
+                            <option>最近1小时</option>
+                            <option>最近24小时</option>
+                            <option>最近7天</option>
+                            <option>自定义</option>
+                        </select>
+                    </div>
+                    <button class="btn btn-primary btn-block">
+                        <i class="fas fa-filter"></i> 应用筛选
+                    </button>
+                </div>
+            </div>
+
+            <div class="panel-main">
+                <div class="panel-toolbar">
+                    <div class="toolbar-left">
+                        <span class="result-count">共 <strong>1,256,789</strong> 条商品数据</span>
+                    </div>
+                    <div class="toolbar-right">
+                        <div class="view-toggle">
+                            <button class="active"><i class="fas fa-th-large"></i></button>
+                            <button><i class="fas fa-list"></i></button>
+                        </div>
+                        <button class="btn btn-outline">
+                            <i class="fas fa-download"></i> 导出数据
+                        </button>
+                        <button class="btn btn-primary">
+                            <i class="fas fa-sync"></i> 同步数据
+                        </button>
+                    </div>
+                </div>
+
+                <div class="product-grid">
+                    <div class="product-card">
+                        <div class="product-image">
+                            <img src="https://picsum.photos/300/300?random=1" alt="商品图片">
+                            <div class="product-badges">
+                                <span class="badge hot">热销</span>
+                                <span class="badge new">新品</span>
+                            </div>
+                            <div class="platform-sources">
+                                <img src="https://img.icons8.com/color/24/jd.png" title="京东">
+                                <img src="https://img.icons8.com/color/24/taobao.png" title="淘宝">
+                            </div>
+                        </div>
+                        <div class="product-info">
+                            <h4 class="product-name">Apple iPhone 15 Pro Max 256GB 原色钛金属</h4>
+                            <div class="product-prices">
+                                <div class="price-item">
+                                    <span class="platform">京东</span>
+                                    <span class="price">¥9,999</span>
+                                </div>
+                                <div class="price-item">
+                                    <span class="platform">淘宝</span>
+                                    <span class="price">¥9,899</span>
+                                </div>
+                            </div>
+                            <div class="product-meta">
+                                <span><i class="fas fa-eye"></i> 125.6万</span>
+                                <span><i class="fas fa-shopping-cart"></i> 8.9万</span>
+                                <span><i class="fas fa-clock"></i> 5分钟前</span>
+                            </div>
+                        </div>
+                        <div class="product-actions">
+                            <button class="btn-icon" title="查看详情"><i class="fas fa-eye"></i></button>
+                            <button class="btn-icon" title="对比分析"><i class="fas fa-balance-scale"></i></button>
+                            <button class="btn-icon" title="添加监控"><i class="fas fa-bell"></i></button>
+                        </div>
+                    </div>
+
+                    <div class="product-card">
+                        <div class="product-image">
+                            <img src="https://picsum.photos/300/300?random=2" alt="商品图片">
+                            <div class="product-badges">
+                                <span class="badge promo">促销</span>
+                            </div>
+                            <div class="platform-sources">
+                                <img src="https://img.icons8.com/color/24/jd.png" title="京东">
+                                <img src="https://img.icons8.com/color/24/taobao.png" title="淘宝">
+                                <img src="https://img.icons8.com/color/24/pinduoduo.png" title="拼多多">
+                            </div>
+                        </div>
+                        <div class="product-info">
+                            <h4 class="product-name">华为 Mate 60 Pro+ 16GB+512GB 宣白</h4>
+                            <div class="product-prices">
+                                <div class="price-item">
+                                    <span class="platform">京东</span>
+                                    <span class="price">¥8,999</span>
+                                </div>
+                                <div class="price-item">
+                                    <span class="platform">淘宝</span>
+                                    <span class="price">¥8,888</span>
+                                </div>
+                            </div>
+                            <div class="product-meta">
+                                <span><i class="fas fa-eye"></i> 98.2万</span>
+                                <span><i class="fas fa-shopping-cart"></i> 6.5万</span>
+                                <span><i class="fas fa-clock"></i> 3分钟前</span>
+                            </div>
+                        </div>
+                        <div class="product-actions">
+                            <button class="btn-icon" title="查看详情"><i class="fas fa-eye"></i></button>
+                            <button class="btn-icon" title="对比分析"><i class="fas fa-balance-scale"></i></button>
+                            <button class="btn-icon" title="添加监控"><i class="fas fa-bell"></i></button>
+                        </div>
+                    </div>
+
+                    <div class="product-card">
+                        <div class="product-image">
+                            <img src="https://picsum.photos/300/300?random=3" alt="商品图片">
+                            <div class="product-badges">
+                                <span class="badge hot">热销</span>
+                            </div>
+                            <div class="platform-sources">
+                                <img src="https://img.icons8.com/color/24/taobao.png" title="淘宝">
+                            </div>
+                        </div>
+                        <div class="product-info">
+                            <h4 class="product-name">戴森 V15 Detect 无绳吸尘器 智能激光探测</h4>
+                            <div class="product-prices">
+                                <div class="price-item">
+                                    <span class="platform">淘宝</span>
+                                    <span class="price">¥5,490</span>
+                                </div>
+                            </div>
+                            <div class="product-meta">
+                                <span><i class="fas fa-eye"></i> 45.3万</span>
+                                <span><i class="fas fa-shopping-cart"></i> 2.1万</span>
+                                <span><i class="fas fa-clock"></i> 8分钟前</span>
+                            </div>
+                        </div>
+                        <div class="product-actions">
+                            <button class="btn-icon" title="查看详情"><i class="fas fa-eye"></i></button>
+                            <button class="btn-icon" title="对比分析"><i class="fas fa-balance-scale"></i></button>
+                            <button class="btn-icon" title="添加监控"><i class="fas fa-bell"></i></button>
+                        </div>
+                    </div>
+
+                    <div class="product-card">
+                        <div class="product-image">
+                            <img src="https://picsum.photos/300/300?random=4" alt="商品图片">
+                            <div class="product-badges">
+                                <span class="badge new">新品</span>
+                            </div>
+                            <div class="platform-sources">
+                                <img src="https://img.icons8.com/color/24/jd.png" title="京东">
+                                <img src="https://img.icons8.com/color/24/pinduoduo.png" title="拼多多">
+                            </div>
+                        </div>
+                        <div class="product-info">
+                            <h4 class="product-name">索尼 PlayStation 5 光驱版 国行主机</h4>
+                            <div class="product-prices">
+                                <div class="price-item">
+                                    <span class="platform">京东</span>
+                                    <span class="price">¥3,899</span>
+                                </div>
+                                <div class="price-item">
+                                    <span class="platform">拼多多</span>
+                                    <span class="price">¥3,699</span>
+                                </div>
+                            </div>
+                            <div class="product-meta">
+                                <span><i class="fas fa-eye"></i> 67.8万</span>
+                                <span><i class="fas fa-shopping-cart"></i> 3.2万</span>
+                                <span><i class="fas fa-clock"></i> 12分钟前</span>
+                            </div>
+                        </div>
+                        <div class="product-actions">
+                            <button class="btn-icon" title="查看详情"><i class="fas fa-eye"></i></button>
+                            <button class="btn-icon" title="对比分析"><i class="fas fa-balance-scale"></i></button>
+                            <button class="btn-icon" title="添加监控"><i class="fas fa-bell"></i></button>
+                        </div>
+                    </div>
+                </div>
+
+                <div class="pagination">
+                    <button class="page-btn"><i class="fas fa-chevron-left"></i></button>
+                    <button class="page-btn active">1</button>
+                    <button class="page-btn">2</button>
+                    <button class="page-btn">3</button>
+                    <span class="page-dots">...</span>
+                    <button class="page-btn">999</button>
+                    <button class="page-btn"><i class="fas fa-chevron-right"></i></button>
+                </div>
+            </div>
+        </div>
+    </div>
+
+    <!-- 库存同步面板 -->
+    <div class="tab-content" id="inventory">
+        <div class="inventory-overview glass-card" style="padding: 2rem; margin-bottom: 1.5rem;">
+            <div style="display: grid; grid-template-columns: repeat(4, 1fr); gap: 1.5rem;">
+                <div class="stat-box">
+                    <i class="fas fa-boxes" style="font-size: 2rem; color: var(--primary); margin-bottom: 0.5rem;"></i>
+                    <span style="font-size: 1.75rem; font-weight: 700; color: var(--text-primary);">12,568,432</span>
+                    <span style="color: var(--text-muted);">总SKU数量</span>
+                </div>
+                <div class="stat-box">
+                    <i class="fas fa-exclamation-triangle" style="font-size: 2rem; color: var(--warning); margin-bottom: 0.5rem;"></i>
+                    <span style="font-size: 1.75rem; font-weight: 700; color: var(--text-primary);">2,345</span>
+                    <span style="color: var(--text-muted);">库存预警</span>
+                </div>
+                <div class="stat-box">
+                    <i class="fas fa-sync" style="font-size: 2rem; color: var(--success); margin-bottom: 0.5rem;"></i>
+                    <span style="font-size: 1.75rem; font-weight: 700; color: var(--text-primary);">99.8%</span>
+                    <span style="color: var(--text-muted);">同步成功率</span>
+                </div>
+                <div class="stat-box">
+                    <i class="fas fa-clock" style="font-size: 2rem; color: var(--info); margin-bottom: 0.5rem;"></i>
+                    <span style="font-size: 1.75rem; font-weight: 700; color: var(--text-primary);">&lt; 500ms</span>
+                    <span style="color: var(--text-muted);">平均同步延迟</span>
+                </div>
+            </div>
+        </div>
+        <div class="glass-card" style="padding: 1.5rem;">
+            <h3 style="margin-bottom: 1rem;"><i class="fas fa-bell" style="color: var(--warning);"></i> 库存预警列表</h3>
+            <div style="display: flex; flex-direction: column; gap: 1rem;">
+                <div style="display: flex; align-items: center; padding: 1rem; background: rgba(245, 101, 101, 0.1); border-radius: var(--radius-lg); border-left: 4px solid var(--danger);">
+                    <div style="flex: 1;">
+                        <strong>iPhone 15 Pro Max 256GB</strong>
+                        <p style="color: var(--text-muted); font-size: 0.9rem;">京东库存: <span style="color: var(--danger);">0</span> | 淘宝: 156 | 拼多多: 89</p>
+                    </div>
+                    <button class="btn btn-sm btn-primary">立即调拨</button>
+                </div>
+                <div style="display: flex; align-items: center; padding: 1rem; background: rgba(236, 201, 75, 0.1); border-radius: var(--radius-lg); border-left: 4px solid var(--warning);">
+                    <div style="flex: 1;">
+                        <strong>华为 Mate 60 Pro 512GB</strong>
+                        <p style="color: var(--text-muted); font-size: 0.9rem;">京东库存: <span style="color: var(--warning);">23</span> | 淘宝: 45 | 拼多多: 12</p>
+                    </div>
+                    <button class="btn btn-sm btn-outline">查看详情</button>
+                </div>
+            </div>
+        </div>
+    </div>
+
+    <!-- 价格策略面板 -->
+    <div class="tab-content" id="pricing">
+        <div class="glass-card" style="padding: 1.5rem; margin-bottom: 1.5rem;">
+            <h3 style="margin-bottom: 1.5rem;"><i class="fas fa-table" style="color: var(--primary);"></i> 跨平台价格对比</h3>
+            <div style="overflow-x: auto;">
+                <table style="width: 100%; border-collapse: collapse;">
+                    <thead>
+                        <tr style="border-bottom: 1px solid var(--border-color);">
+                            <th style="padding: 1rem; text-align: left; color: var(--text-muted);">商品名称</th>
+                            <th style="padding: 1rem; text-align: center;"><img src="https://img.icons8.com/color/20/jd.png" style="vertical-align: middle;"> 京东</th>
+                            <th style="padding: 1rem; text-align: center;"><img src="https://img.icons8.com/color/20/taobao.png" style="vertical-align: middle;"> 淘宝</th>
+                            <th style="padding: 1rem; text-align: center;"><img src="https://img.icons8.com/color/20/pinduoduo.png" style="vertical-align: middle;"> 拼多多</th>
+                            <th style="padding: 1rem; text-align: center;">价差</th>
+                        </tr>
+                    </thead>
+                    <tbody>
+                        <tr style="border-bottom: 1px solid var(--border-color);">
+                            <td style="padding: 1rem;">iPhone 15 Pro Max 256GB</td>
+                            <td style="padding: 1rem; text-align: center; font-weight: 600;">¥9,999</td>
+                            <td style="padding: 1rem; text-align: center; font-weight: 600; color: var(--success);">¥9,799</td>
+                            <td style="padding: 1rem; text-align: center; font-weight: 600;">¥9,899</td>
+                            <td style="padding: 1rem; text-align: center; color: var(--warning);">2.0%</td>
+                        </tr>
+                        <tr style="border-bottom: 1px solid var(--border-color);">
+                            <td style="padding: 1rem;">华为 Mate 60 Pro+ 512GB</td>
+                            <td style="padding: 1rem; text-align: center; font-weight: 600; color: var(--success);">¥8,999</td>
+                            <td style="padding: 1rem; text-align: center; font-weight: 600;">¥9,199</td>
+                            <td style="padding: 1rem; text-align: center; font-weight: 600;">¥9,099</td>
+                            <td style="padding: 1rem; text-align: center; color: var(--warning);">2.2%</td>
+                        </tr>
+                        <tr>
+                            <td style="padding: 1rem;">MacBook Pro 14寸 M3 Pro</td>
+                            <td style="padding: 1rem; text-align: center; font-weight: 600;">¥16,999</td>
+                            <td style="padding: 1rem; text-align: center; font-weight: 600;">¥16,899</td>
+                            <td style="padding: 1rem; text-align: center; font-weight: 600; color: var(--success);">¥16,499</td>
+                            <td style="padding: 1rem; text-align: center; color: var(--danger);">3.0%</td>
+                        </tr>
+                    </tbody>
+                </table>
+            </div>
+        </div>
+        <div class="glass-card" style="padding: 1.5rem;">
+            <h3 style="margin-bottom: 1rem;"><i class="fas fa-brain" style="color: var(--primary);"></i> AI智能定价建议</h3>
+            <div style="padding: 1rem; background: rgba(72, 187, 120, 0.1); border-radius: var(--radius-lg); border-left: 4px solid var(--success);">
+                <strong style="color: var(--success);">优化建议</strong>
+                <p style="margin: 0.5rem 0; color: var(--text-secondary);">建议将京东iPhone 15 Pro Max价格从 ¥9,999 调整至 ¥9,849，预计可提升销量15%</p>
+                <button class="btn btn-sm btn-primary" style="margin-top: 0.5rem;">采纳建议</button>
+            </div>
+        </div>
+    </div>
+
+    <!-- 促销活动面板 -->
+    <div class="tab-content" id="promotion">
+        <div class="glass-card" style="padding: 2rem; margin-bottom: 1.5rem; text-align: center; background: linear-gradient(135deg, rgba(245, 101, 101, 0.1), rgba(237, 137, 54, 0.1));">
+            <h3 style="color: var(--danger); margin-bottom: 1rem;"><i class="fas fa-fire"></i> 距离双11大促开始</h3>
+            <div style="display: flex; justify-content: center; gap: 1rem; font-size: 2.5rem; font-weight: 700;">
+                <div><span style="background: var(--gradient-secondary); -webkit-background-clip: text; -webkit-text-fill-color: transparent;">05</span><small style="display: block; font-size: 0.8rem; color: var(--text-muted);">天</small></div>
+                <span>:</span>
+                <div><span style="background: var(--gradient-secondary); -webkit-background-clip: text; -webkit-text-fill-color: transparent;">12</span><small style="display: block; font-size: 0.8rem; color: var(--text-muted);">时</small></div>
+                <span>:</span>
+                <div><span style="background: var(--gradient-secondary); -webkit-background-clip: text; -webkit-text-fill-color: transparent;">34</span><small style="display: block; font-size: 0.8rem; color: var(--text-muted);">分</small></div>
+                <span>:</span>
+                <div><span style="background: var(--gradient-secondary); -webkit-background-clip: text; -webkit-text-fill-color: transparent;">56</span><small style="display: block; font-size: 0.8rem; color: var(--text-muted);">秒</small></div>
+            </div>
+        </div>
+        <div class="glass-card" style="padding: 1.5rem;">
+            <h3 style="margin-bottom: 1rem;"><i class="fas fa-calendar-alt" style="color: var(--primary);"></i> 活动列表</h3>
+            <div style="display: flex; flex-direction: column; gap: 1rem;">
+                <div style="display: flex; align-items: center; padding: 1rem; background: rgba(72, 187, 120, 0.1); border-radius: var(--radius-lg);">
+                    <div style="width: 40px; height: 40px; background: var(--success); border-radius: 50%; display: flex; align-items: center; justify-content: center; margin-right: 1rem;"><i class="fas fa-play" style="color: white;"></i></div>
+                    <div style="flex: 1;">
+                        <strong>双11预热活动</strong>
+                        <p style="color: var(--text-muted); font-size: 0.85rem;">11/01 - 11/10 | 参与商品: 1,234 | GMV: ¥2.3亿</p>
+                    </div>
+                    <span style="color: var(--success);">进行中</span>
+                </div>
+                <div style="display: flex; align-items: center; padding: 1rem; background: rgba(102, 126, 234, 0.1); border-radius: var(--radius-lg);">
+                    <div style="width: 40px; height: 40px; background: var(--primary); border-radius: 50%; display: flex; align-items: center; justify-content: center; margin-right: 1rem;"><i class="fas fa-clock" style="color: white;"></i></div>
+                    <div style="flex: 1;">
+                        <strong>双11正式活动</strong>
+                        <p style="color: var(--text-muted); font-size: 0.85rem;">11/11 00:00 - 23:59 | 参与商品: 2,567 | 预估GMV: ¥8.5亿</p>
+                    </div>
+                    <span style="color: var(--primary);">待开始</span>
+                </div>
+            </div>
+        </div>
+    </div>
+
+    <!-- 流量共享面板 -->
+    <div class="tab-content" id="traffic">
+        <div class="glass-card" style="padding: 2rem; margin-bottom: 1.5rem;">
+            <div style="display: flex; justify-content: space-between; align-items: center; margin-bottom: 1.5rem;">
+                <h3><i class="fas fa-chart-line" style="color: var(--primary);"></i> 实时流量池</h3>
+                <span style="color: var(--success);"><span style="display: inline-block; width: 8px; height: 8px; background: var(--success); border-radius: 50%; margin-right: 0.5rem; animation: pulse 1.5s infinite;"></span>实时</span>
+            </div>
+            <div style="font-size: 3rem; font-weight: 700; background: var(--gradient-primary); -webkit-background-clip: text; -webkit-text-fill-color: transparent; margin-bottom: 0.5rem;">2,456,789</div>
+            <span style="color: var(--text-muted);">UV/分钟</span>
+        </div>
+        <div class="glass-card" style="padding: 1.5rem;">
+            <h3 style="margin-bottom: 1.5rem;"><i class="fas fa-random" style="color: var(--primary);"></i> 智能流量分发</h3>
+            <div style="display: flex; flex-direction: column; gap: 1.5rem;">
+                <div style="display: flex; align-items: center; gap: 1rem;">
+                    <img src="https://img.icons8.com/color/32/jd.png" alt="京东">
+                    <span style="min-width: 60px;">京东</span>
+                    <div style="flex: 1; height: 8px; background: rgba(255,255,255,0.1); border-radius: 4px; overflow: hidden;">
+                        <div style="width: 35%; height: 100%; background: var(--gradient-primary); border-radius: 4px;"></div>
+                    </div>
+                    <span style="min-width: 50px; text-align: right; color: var(--primary); font-weight: 600;">35%</span>
+                </div>
+                <div style="display: flex; align-items: center; gap: 1rem;">
+                    <img src="https://img.icons8.com/color/32/taobao.png" alt="淘宝">
+                    <span style="min-width: 60px;">淘宝</span>
+                    <div style="flex: 1; height: 8px; background: rgba(255,255,255,0.1); border-radius: 4px; overflow: hidden;">
+                        <div style="width: 40%; height: 100%; background: var(--gradient-primary); border-radius: 4px;"></div>
+                    </div>
+                    <span style="min-width: 50px; text-align: right; color: var(--primary); font-weight: 600;">40%</span>
+                </div>
+                <div style="display: flex; align-items: center; gap: 1rem;">
+                    <img src="https://img.icons8.com/color/32/pinduoduo.png" alt="拼多多">
+                    <span style="min-width: 60px;">拼多多</span>
+                    <div style="flex: 1; height: 8px; background: rgba(255,255,255,0.1); border-radius: 4px; overflow: hidden;">
+                        <div style="width: 25%; height: 100%; background: var(--gradient-primary); border-radius: 4px;"></div>
+                    </div>
+                    <span style="min-width: 50px; text-align: right; color: var(--primary); font-weight: 600;">25%</span>
+                </div>
+            </div>
+        </div>
+    </div>
+</section>
+
+
+<!-- 智能分析中心 -->
+<section class="analytics" id="analytics">
+    <div class="section-header">
+        <span class="section-tag">AI驱动</span>
+        <h2 class="section-title">智能分析中心</h2>
+        <p class="section-desc">基于大数据和AI算法，为您提供精准的市场洞察和策略建议</p>
+    </div>
+
+    <div class="analytics-grid">
+        <!-- 价格趋势分析 -->
+        <div class="analytics-card glass-card">
+            <div class="card-header">
+                <h3><i class="fas fa-chart-line"></i> 价格趋势分析</h3>
+                <div class="card-tabs">
+                    <button class="tab active">日</button>
+                    <button class="tab">周</button>
+                    <button class="tab">月</button>
+                </div>
+            </div>
+            <div class="card-body">
+                <canvas id="priceChart"></canvas>
+            </div>
+            <div class="card-insights">
+                <div class="insight-item">
+                    <i class="fas fa-lightbulb"></i>
+                    <span>AI洞察：iPhone 15系列在双11期间预计降价8-12%，建议提前备货</span>
+                </div>
+            </div>
+        </div>
+
+        <!-- 竞品对比分析 -->
+        <div class="analytics-card glass-card">
+            <div class="card-header">
+                <h3><i class="fas fa-balance-scale"></i> 竞品对比分析</h3>
+            </div>
+            <div class="card-body">
+                <div class="comparison-table">
+                    <table>
+                        <thead>
+                            <tr>
+                                <th>指标</th>
+                                <th><img src="https://img.icons8.com/color/24/jd.png"> 京东</th>
+                                <th><img src="https://img.icons8.com/color/24/taobao.png"> 淘宝</th>
+                                <th><img src="https://img.icons8.com/color/24/pinduoduo.png"> 拼多多</th>
+                            </tr>
+                        </thead>
+                        <tbody>
+                            <tr>
+                                <td>平均价格</td>
+                                <td class="highlight">¥2,345</td>
+                                <td>¥2,289</td>
+                                <td>¥2,156</td>
+                            </tr>
+                            <tr>
+                                <td>商品数量</td>
+                                <td>125.6万</td>
+                                <td class="highlight">256.8万</td>
+                                <td>89.3万</td>
+                            </tr>
+                            <tr>
+                                <td>促销力度</td>
+                                <td>15%</td>
+                                <td>18%</td>
+                                <td class="highlight">25%</td>
+                            </tr>
+                            <tr>
+                                <td>用户评分</td>
+                                <td class="highlight">4.8</td>
+                                <td>4.6</td>
+                                <td>4.3</td>
+                            </tr>
+                        </tbody>
+                    </table>
+                </div>
+            </div>
+        </div>
+
+        <!-- 热门品类排行 -->
+        <div class="analytics-card glass-card">
+            <div class="card-header">
+                <h3><i class="fas fa-fire"></i> 热门品类排行</h3>
+                <span class="update-time">实时更新</span>
+            </div>
+            <div class="card-body">
+                <div class="ranking-list">
+                    <div class="ranking-item">
+                        <span class="rank gold">1</span>
+                        <div class="item-info">
+                            <span class="name">数码电子</span>
+                            <div class="progress-bar">
+                                <div class="progress" style="width: 95%"></div>
+                            </div>
+                        </div>
+                        <span class="value">2.8亿</span>
+                        <span class="trend up"><i class="fas fa-arrow-up"></i> 23%</span>
+                    </div>
+                    <div class="ranking-item">
+                        <span class="rank silver">2</span>
+                        <div class="item-info">
+                            <span class="name">服装鞋帽</span>
+                            <div class="progress-bar">
+                                <div class="progress" style="width: 82%"></div>
+                            </div>
+                        </div>
+                        <span class="value">2.1亿</span>
+                        <span class="trend up"><i class="fas fa-arrow-up"></i> 15%</span>
+                    </div>
+                    <div class="ranking-item">
+                        <span class="rank bronze">3</span>
+                        <div class="item-info">
+                            <span class="name">美妆个护</span>
+                            <div class="progress-bar">
+                                <div class="progress" style="width: 68%"></div>
+                            </div>
+                        </div>
+                        <span class="value">1.6亿</span>
+                        <span class="trend up"><i class="fas fa-arrow-up"></i> 28%</span>
+                    </div>
+                    <div class="ranking-item">
+                        <span class="rank">4</span>
+                        <div class="item-info">
+                            <span class="name">家居生活</span>
+                            <div class="progress-bar">
+                                <div class="progress" style="width: 55%"></div>
+                            </div>
+                        </div>
+                        <span class="value">1.2亿</span>
+                        <span class="trend down"><i class="fas fa-arrow-down"></i> 5%</span>
+                    </div>
+                    <div class="ranking-item">
+                        <span class="rank">5</span>
+                        <div class="item-info">
+                            <span class="name">食品饮料</span>
+                            <div class="progress-bar">
+                                <div class="progress" style="width: 45%"></div>
+                            </div>
+                        </div>
+                        <span class="value">0.9亿</span>
+                        <span class="trend up"><i class="fas fa-arrow-up"></i> 12%</span>
+                    </div>
+                </div>
+            </div>
+        </div>
+
+        <!-- AI策略建议 -->
+        <div class="analytics-card glass-card ai-card">
+            <div class="card-header">
+                <h3><i class="fas fa-robot"></i> AI策略建议</h3>
+                <span class="ai-badge"><i class="fas fa-brain"></i> GPT-4 驱动</span>
+            </div>
+            <div class="card-body">
+                <div class="ai-suggestions">
+                    <div class="suggestion-item priority-high">
+                        <div class="suggestion-icon"><i class="fas fa-exclamation-circle"></i></div>
+                        <div class="suggestion-content">
+                            <h4>紧急：价格调整建议</h4>
+                            <p>检测到竞品平台iPhone 15 Pro价格下调5%，建议同步调整以保持竞争力</p>
+                            <div class="suggestion-actions">
+                                <button class="btn btn-sm btn-primary">立即执行</button>
+                                <button class="btn btn-sm btn-outline">查看详情</button>
+                            </div>
+                        </div>
+                    </div>
+                    <div class="suggestion-item priority-medium">
+                        <div class="suggestion-icon"><i class="fas fa-chart-pie"></i></div>
+                        <div class="suggestion-content">
+                            <h4>库存优化建议</h4>
+                            <p>基于历史数据分析，建议增加华为Mate系列库存30%以应对双11需求</p>
+                            <div class="suggestion-actions">
+                                <button class="btn btn-sm btn-primary">采纳建议</button>
+                                <button class="btn btn-sm btn-outline">稍后处理</button>
+                            </div>
+                        </div>
+                    </div>
+                    <div class="suggestion-item priority-low">
+                        <div class="suggestion-icon"><i class="fas fa-bullhorn"></i></div>
+                        <div class="suggestion-content">
+                            <h4>促销活动建议</h4>
+                            <p>建议在11月8日启动预热活动，预计可提升转化率18%</p>
+                            <div class="suggestion-actions">
+                                <button class="btn btn-sm btn-primary">创建活动</button>
+                                <button class="btn btn-sm btn-outline">了解更多</button>
+                            </div>
+                        </div>
+                    </div>
+                </div>
+            </div>
+        </div>
+    </div>
+</section>
+
+<!-- 合作伙伴 -->
+<section class="partners" id="partners">
+    <div class="section-header">
+        <span class="section-tag">生态合作</span>
+        <h2 class="section-title">合作伙伴</h2>
+        <p class="section-desc">携手行业领军企业，共建电商信息共享生态</p>
+    </div>
+
+    <div class="partners-showcase">
+        <div class="partner-tier tier-platinum">
+            <h3>战略合作伙伴</h3>
+            <div class="partner-logos">
+                <div class="partner-logo">
+                    <img src="https://img10.360buyimg.com/img/jfs/t1/346074/6/4118/8195/68c92b91F1dc4cd05/32f8deaab0e08085.png" alt="京东">
+                    <span>京东集团</span>
+                </div>
+                <div class="partner-logo">
+                    <img src="https://img.icons8.com/color/96/taobao.png" alt="淘宝">
+                    <span>阿里巴巴</span>
+                </div>
+                <div class="partner-logo">
+                    <img src="https://www.pinduoduo.com/favicon.png" alt="拼多多">
+                    <span>拼多多</span>
+                </div>
+            </div>
+        </div>
+
+        <div class="partner-tier tier-gold">
+            <h3>金牌合作伙伴</h3>
+            <div class="partner-logos scrolling">
+                <div class="partner-logo"><img src="https://img.icons8.com/color/64/amazon.png" alt="亚马逊"></div>
+                <div class="partner-logo"><img src="https://img.icons8.com/color/64/shopee.png" alt="Shopee"></div>
+                <div class="partner-logo"><img src="https://img.icons8.com/color/64/lazada.png" alt="Lazada"></div>
+                <div class="partner-logo"><img src="https://img.icons8.com/color/64/ebay.png" alt="eBay"></div>
+                <div class="partner-logo"><img src="https://img.icons8.com/color/64/wish.png" alt="Wish"></div>
+                <div class="partner-logo"><img src="https://img.icons8.com/color/64/amazon.png" alt="亚马逊"></div>
+                <div class="partner-logo"><img src="https://img.icons8.com/color/64/shopee.png" alt="Shopee"></div>
+            </div>
+        </div>
+    </div>
+
+    <div class="cta-section">
+        <div class="cta-content">
+            <h3>加入我们的生态系统</h3>
+            <p>成为云商汇合作伙伴，享受专属权益和技术支持</p>
+            <button class="btn btn-primary btn-lg btn-glow">
+                <i class="fas fa-handshake"></i>
+                申请合作
+            </button>
+        </div>
+    </div>
+</section>
+
+<!-- 页脚 -->
+<footer class="footer">
+    <div class="footer-top">
+        <div class="footer-grid">
+            <div class="footer-brand">
+                <div class="logo">
+                    <i class="fas fa-cloud"></i>
+                    <span>云商汇</span>
+                </div>
+                <p>连接电商生态，共享数据价值</p>
+                <div class="social-links">
+                    <a href="#"><i class="fab fa-weixin"></i></a>
+                    <a href="#"><i class="fab fa-weibo"></i></a>
+                    <a href="#"><i class="fab fa-linkedin"></i></a>
+                    <a href="#"><i class="fab fa-github"></i></a>
+                </div>
+            </div>
+            <div class="footer-links">
+                <h4>产品服务</h4>
+                <ul>
+                    <li><a href="#">数据共享</a></li>
+                    <li><a href="#">智能分析</a></li>
+                    <li><a href="#">API接口</a></li>
+                    <li><a href="#">定制开发</a></li>
+                </ul>
+            </div>
+            <div class="footer-links">
+                <h4>解决方案</h4>
+                <ul>
+                    <li><a href="#">大促协同</a></li>
+                    <li><a href="#">库存优化</a></li>
+                    <li><a href="#">价格监控</a></li>
+                    <li><a href="#">流量分发</a></li>
+                </ul>
+            </div>
+            <div class="footer-links">
+                <h4>关于我们</h4>
+                <ul>
+                    <li><a href="#">公司介绍</a></li>
+                    <li><a href="#">加入我们</a></li>
+                    <li><a href="#">联系方式</a></li>
+                    <li><a href="#">隐私政策</a></li>
+                </ul>
+            </div>
+            <div class="footer-contact">
+                <h4>联系我们</h4>
+                <p><i class="fas fa-phone"></i> 400-888-8888</p>
+                <p><i class="fas fa-envelope"></i> contact@yunshang.com</p>
+                <p><i class="fas fa-map-marker-alt"></i> 北京市朝阳区科技园区</p>
+            </div>
+        </div>
+    </div>
+    <div class="footer-bottom">
+        <p>&copy; 2024 云商汇 - 电商信息共享平台. All rights reserved.</p>
+        <p>京ICP备12345678号-1</p>
+    </div>
+</footer>
+
+<!-- 悬浮工具栏 -->
+<div class="floating-toolbar">
+    <button class="toolbar-btn" title="在线客服">
+        <i class="fas fa-headset"></i>
+    </button>
+    <button class="toolbar-btn" title="帮助中心">
+        <i class="fas fa-question-circle"></i>
+    </button>
+    <button class="toolbar-btn" id="themeToggle" title="切换主题">
+        <i class="fas fa-moon"></i>
+    </button>
+    <button class="toolbar-btn" id="backToTop" title="返回顶部">
+        <i class="fas fa-arrow-up"></i>
+    </button>
+</div>
+
+<script src="js/data.js"></script>
+<script src="js/main.js"></script>
+<script src="js/charts.js"></script>
+<script src="js/animations.js"></script>
+<script src="js/interactions.js"></script>
+</body>
+
+</html>

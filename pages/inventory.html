@@ -1,0 +1,374 @@
+<!-- 库存同步面板内容 -->
+<div class="tab-content" id="inventory">
+    <div class="inventory-panel">
+        <div class="inventory-header">
+            <div class="inventory-summary">
+                <div class="summary-card">
+                    <div class="summary-icon"><i class="fas fa-boxes"></i></div>
+                    <div class="summary-info">
+                        <span class="summary-value">12,568,432</span>
+                        <span class="summary-label">总SKU数量</span>
+                    </div>
+                    <div class="summary-trend up">+5.2%</div>
+                </div>
+                <div class="summary-card">
+                    <div class="summary-icon warning"><i class="fas fa-exclamation-triangle"></i></div>
+                    <div class="summary-info">
+                        <span class="summary-value">2,345</span>
+                        <span class="summary-label">库存预警</span>
+                    </div>
+                    <div class="summary-trend down">-12.3%</div>
+                </div>
+                <div class="summary-card">
+                    <div class="summary-icon success"><i class="fas fa-sync"></i></div>
+                    <div class="summary-info">
+                        <span class="summary-value">99.8%</span>
+                        <span class="summary-label">同步成功率</span>
+                    </div>
+                    <div class="summary-trend up">+0.3%</div>
+                </div>
+                <div class="summary-card">
+                    <div class="summary-icon"><i class="fas fa-clock"></i></div>
+                    <div class="summary-info">
+                        <span class="summary-value">< 500ms</span>
+                        <span class="summary-label">平均同步延迟</span>
+                    </div>
+                    <div class="summary-trend up">-15%</div>
+                </div>
+            </div>
+        </div>
+
+        <div class="inventory-grid">
+            <!-- 库存同步状态 -->
+            <div class="inventory-card glass-card">
+                <div class="card-header">
+                    <h3><i class="fas fa-sync-alt"></i> 实时同步状态</h3>
+                    <div class="sync-status active">
+                        <span class="pulse-dot"></span>
+                        同步中
+                    </div>
+                </div>
+                <div class="card-body">
+                    <div class="sync-timeline">
+                        <div class="timeline-item success">
+                            <div class="timeline-icon"><i class="fas fa-check"></i></div>
+                            <div class="timeline-content">
+                                <span class="time">10:32:45</span>
+                                <span class="desc">京东 → 淘宝 同步完成 (1,234 SKU)</span>
+                            </div>
+                        </div>
+                        <div class="timeline-item success">
+                            <div class="timeline-icon"><i class="fas fa-check"></i></div>
+                            <div class="timeline-content">
+                                <span class="time">10:32:30</span>
+                                <span class="desc">拼多多 → 京东 同步完成 (856 SKU)</span>
+                            </div>
+                        </div>
+                        <div class="timeline-item warning">
+                            <div class="timeline-icon"><i class="fas fa-exclamation"></i></div>
+                            <div class="timeline-content">
+                                <span class="time">10:32:15</span>
+                                <span class="desc">淘宝 → 拼多多 部分失败 (12 SKU)</span>
+                            </div>
+                        </div>
+                        <div class="timeline-item processing">
+                            <div class="timeline-icon"><i class="fas fa-spinner fa-spin"></i></div>
+                            <div class="timeline-content">
+                                <span class="time">10:32:00</span>
+                                <span class="desc">全平台库存盘点中...</span>
+                            </div>
+                        </div>
+                    </div>
+                </div>
+            </div>
+
+            <!-- 库存预警列表 -->
+            <div class="inventory-card glass-card">
+                <div class="card-header">
+                    <h3><i class="fas fa-bell"></i> 库存预警</h3>
+                    <span class="badge danger">23 条待处理</span>
+                </div>
+                <div class="card-body">
+                    <div class="alert-list">
+                        <div class="alert-item critical">
+                            <div class="alert-icon"><i class="fas fa-times-circle"></i></div>
+                            <div class="alert-content">
+                                <h4>iPhone 15 Pro Max 256GB</h4>
+                                <p>京东库存: <strong class="danger">0</strong> | 淘宝库存: 156 | 拼多多库存: 89</p>
+                            </div>
+                            <button class="btn btn-sm btn-primary">立即调拨</button>
+                        </div>
+                        <div class="alert-item warning">
+                            <div class="alert-icon"><i class="fas fa-exclamation-circle"></i></div>
+                            <div class="alert-content">
+                                <h4>华为 Mate 60 Pro 512GB</h4>
+                                <p>京东库存: <strong class="warning">23</strong> | 淘宝库存: 45 | 拼多多库存: 12</p>
+                            </div>
+                            <button class="btn btn-sm btn-outline">查看详情</button>
+                        </div>
+                        <div class="alert-item warning">
+                            <div class="alert-icon"><i class="fas fa-exclamation-circle"></i></div>
+                            <div class="alert-content">
+                                <h4>戴森 V15 吸尘器</h4>
+                                <p>京东库存: 56 | 淘宝库存: <strong class="warning">18</strong> | 拼多多库存: 34</p>
+                            </div>
+                            <button class="btn btn-sm btn-outline">查看详情</button>
+                        </div>
+                    </div>
+                </div>
+            </div>
+
+            <!-- 库存分布图 -->
+            <div class="inventory-card glass-card full-width">
+                <div class="card-header">
+                    <h3><i class="fas fa-chart-bar"></i> 各平台库存分布</h3>
+                    <div class="card-tabs">
+                        <button class="tab active">按平台</button>
+                        <button class="tab">按品类</button>
+                        <button class="tab">按仓库</button>
+                    </div>
+                </div>
+                <div class="card-body">
+                    <canvas id="inventoryChart" height="300"></canvas>
+                </div>
+            </div>
+        </div>
+    </div>
+</div>
+
+<style>
+.inventory-summary {
+    display: grid;
+    grid-template-columns: repeat(4, 1fr);
+    gap: 1.5rem;
+    margin-bottom: 2rem;
+}
+
+.summary-card {
+    display: flex;
+    align-items: center;
+    gap: 1rem;
+    padding: 1.5rem;
+    background: var(--bg-card);
+    border: 1px solid var(--border-color);
+    border-radius: var(--radius-xl);
+}
+
+.summary-icon {
+    width: 56px;
+    height: 56px;
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    background: var(--gradient-primary);
+    border-radius: var(--radius-lg);
+    font-size: 1.5rem;
+    color: white;
+}
+
+.summary-icon.warning {
+    background: linear-gradient(135deg, #ecc94b, #ed8936);
+}
+
+.summary-icon.success {
+    background: linear-gradient(135deg, #48bb78, #38b2ac);
+}
+
+.summary-info {
+    flex: 1;
+}
+
+.summary-value {
+    display: block;
+    font-size: 1.75rem;
+    font-weight: 700;
+    color: var(--text-primary);
+}
+
+.summary-label {
+    font-size: 0.85rem;
+    color: var(--text-muted);
+}
+
+.summary-trend {
+    font-size: 0.85rem;
+    font-weight: 600;
+    padding: 0.25rem 0.5rem;
+    border-radius: var(--radius-sm);
+}
+
+.summary-trend.up {
+    background: rgba(72, 187, 120, 0.2);
+    color: var(--success);
+}
+
+.summary-trend.down {
+    background: rgba(245, 101, 101, 0.2);
+    color: var(--danger);
+}
+
+.inventory-grid {
+    display: grid;
+    grid-template-columns: repeat(2, 1fr);
+    gap: 1.5rem;
+}
+
+.inventory-card.full-width {
+    grid-column: span 2;
+}
+
+.sync-status {
+    display: flex;
+    align-items: center;
+    gap: 0.5rem;
+    padding: 0.5rem 1rem;
+    background: rgba(72, 187, 120, 0.2);
+    border-radius: var(--radius-full);
+    color: var(--success);
+    font-size: 0.85rem;
+}
+
+.pulse-dot {
+    width: 8px;
+    height: 8px;
+    background: var(--success);
+    border-radius: 50%;
+    animation: pulse 1.5s infinite;
+}
+
+.sync-timeline {
+    display: flex;
+    flex-direction: column;
+    gap: 1rem;
+}
+
+.timeline-item {
+    display: flex;
+    align-items: flex-start;
+    gap: 1rem;
+    padding: 1rem;
+    background: rgba(255, 255, 255, 0.02);
+    border-radius: var(--radius-lg);
+}
+
+.timeline-icon {
+    width: 32px;
+    height: 32px;
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    border-radius: 50%;
+    flex-shrink: 0;
+}
+
+.timeline-item.success .timeline-icon {
+    background: rgba(72, 187, 120, 0.2);
+    color: var(--success);
+}
+
+.timeline-item.warning .timeline-icon {
+    background: rgba(236, 201, 75, 0.2);
+    color: var(--warning);
+}
+
+.timeline-item.processing .timeline-icon {
+    background: rgba(102, 126, 234, 0.2);
+    color: var(--primary);
+}
+
+.timeline-content {
+    flex: 1;
+}
+
+.timeline-content .time {
+    display: block;
+    font-size: 0.8rem;
+    color: var(--text-muted);
+    margin-bottom: 0.25rem;
+}
+
+.timeline-content .desc {
+    color: var(--text-secondary);
+    font-size: 0.9rem;
+}
+
+.alert-list {
+    display: flex;
+    flex-direction: column;
+    gap: 1rem;
+}
+
+.alert-item {
+    display: flex;
+    align-items: center;
+    gap: 1rem;
+    padding: 1rem;
+    background: rgba(255, 255, 255, 0.02);
+    border-radius: var(--radius-lg);
+    border-left: 3px solid;
+}
+
+.alert-item.critical {
+    border-left-color: var(--danger);
+}
+
+.alert-item.warning {
+    border-left-color: var(--warning);
+}
+
+.alert-icon {
+    font-size: 1.25rem;
+}
+
+.alert-item.critical .alert-icon {
+    color: var(--danger);
+}
+
+.alert-item.warning .alert-icon {
+    color: var(--warning);
+}
+
+.alert-content {
+    flex: 1;
+}
+
+.alert-content h4 {
+    font-size: 0.95rem;
+    font-weight: 600;
+    color: var(--text-primary);
+    margin-bottom: 0.25rem;
+}
+
+.alert-content p {
+    font-size: 0.85rem;
+    color: var(--text-muted);
+}
+
+.alert-content .danger {
+    color: var(--danger);
+}
+
+.alert-content .warning {
+    color: var(--warning);
+}
+
+@media (max-width: 992px) {
+    .inventory-summary {
+        grid-template-columns: repeat(2, 1fr);
+    }
+    
+    .inventory-grid {
+        grid-template-columns: 1fr;
+    }
+    
+    .inventory-card.full-width {
+        grid-column: span 1;
+    }
+}
+
+@media (max-width: 576px) {
+    .inventory-summary {
+        grid-template-columns: 1fr;
+    }
+}
+</style>

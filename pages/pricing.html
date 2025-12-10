@@ -1,0 +1,220 @@
+<!-- 价格策略面板内容 -->
+<div class="tab-content" id="pricing">
+    <div class="pricing-panel">
+        <!-- 价格概览 -->
+        <div class="pricing-overview">
+            <div class="overview-card glass-card">
+                <div class="overview-icon"><i class="fas fa-chart-line"></i></div>
+                <div class="overview-content">
+                    <span class="overview-value">¥2,456</span>
+                    <span class="overview-label">平均商品价格</span>
+                    <span class="overview-change up"><i class="fas fa-arrow-up"></i> 3.2%</span>
+                </div>
+            </div>
+            <div class="overview-card glass-card">
+                <div class="overview-icon warning"><i class="fas fa-balance-scale"></i></div>
+                <div class="overview-content">
+                    <span class="overview-value">8.5%</span>
+                    <span class="overview-label">平均价差</span>
+                    <span class="overview-change down"><i class="fas fa-arrow-down"></i> 1.2%</span>
+                </div>
+            </div>
+            <div class="overview-card glass-card">
+                <div class="overview-icon success"><i class="fas fa-robot"></i></div>
+                <div class="overview-content">
+                    <span class="overview-value">1,234</span>
+                    <span class="overview-label">AI调价建议</span>
+                    <span class="overview-change up"><i class="fas fa-arrow-up"></i> 15.6%</span>
+                </div>
+            </div>
+            <div class="overview-card glass-card">
+                <div class="overview-icon danger"><i class="fas fa-exclamation-triangle"></i></div>
+                <div class="overview-content">
+                    <span class="overview-value">56</span>
+                    <span class="overview-label">价格异常</span>
+                    <span class="overview-change down"><i class="fas fa-arrow-down"></i> 23%</span>
+                </div>
+            </div>
+        </div>
+
+        <div class="pricing-grid">
+            <!-- 价格对比表 -->
+            <div class="pricing-card glass-card">
+                <div class="card-header">
+                    <h3><i class="fas fa-table"></i> 跨平台价格对比</h3>
+                    <div class="header-actions">
+                        <input type="text" class="search-input" placeholder="搜索商品...">
+                        <button class="btn btn-sm btn-outline"><i class="fas fa-filter"></i> 筛选</button>
+                    </div>
+                </div>
+                <div class="card-body">
+                    <div class="price-table-wrapper">
+                        <table class="price-table">
+                            <thead>
+                                <tr>
+                                    <th>商品名称</th>
+                                    <th><img src="https://img.icons8.com/color/20/jd.png"> 京东</th>
+                                    <th><img src="https://img.icons8.com/color/20/taobao.png"> 淘宝</th>
+                                    <th><img src="https://img.icons8.com/color/20/pinduoduo.png"> 拼多多</th>
+                                    <th>价差</th>
+                                    <th>建议</th>
+                                </tr>
+                            </thead>
+                            <tbody>
+                                <tr>
+                                    <td class="product-cell">
+                                        <img src="https://picsum.photos/40/40?random=10" alt="">
+                                        <span>iPhone 15 Pro Max 256GB</span>
+                                    </td>
+                                    <td class="price-cell">¥9,999</td>
+                                    <td class="price-cell lowest">¥9,799</td>
+                                    <td class="price-cell">¥9,899</td>
+                                    <td class="diff-cell warning">2.0%</td>
+                                    <td class="action-cell">
+                                        <button class="btn-action" title="调价建议"><i class="fas fa-magic"></i></button>
+                                    </td>
+                                </tr>
+                                <tr>
+                                    <td class="product-cell">
+                                        <img src="https://picsum.photos/40/40?random=11" alt="">
+                                        <span>华为 Mate 60 Pro+ 512GB</span>
+                                    </td>
+                                    <td class="price-cell lowest">¥8,999</td>
+                                    <td class="price-cell">¥9,199</td>
+                                    <td class="price-cell">¥9,099</td>
+                                    <td class="diff-cell warning">2.2%</td>
+                                    <td class="action-cell">
+                                        <button class="btn-action" title="调价建议"><i class="fas fa-magic"></i></button>
+                                    </td>
+                                </tr>
+                                <tr>
+                                    <td class="product-cell">
+                                        <img src="https://picsum.photos/40/40?random=12" alt="">
+                                        <span>MacBook Pro 14寸 M3 Pro</span>
+                                    </td>
+                                    <td class="price-cell">¥16,999</td>
+                                    <td class="price-cell">¥16,899</td>
+                                    <td class="price-cell lowest">¥16,499</td>
+                                    <td class="diff-cell danger">3.0%</td>
+                                    <td class="action-cell">
+                                        <button class="btn-action alert" title="需要关注"><i class="fas fa-exclamation"></i></button>
+                                    </td>
+                                </tr>
+                                <tr>
+                                    <td class="product-cell">
+                                        <img src="https://picsum.photos/40/40?random=13" alt="">
+                                        <span>索尼 PS5 光驱版</span>
+                                    </td>
+                                    <td class="price-cell">¥3,899</td>
+                                    <td class="price-cell">¥3,899</td>
+                                    <td class="price-cell lowest">¥3,699</td>
+                                    <td class="diff-cell danger">5.4%</td>
+                                    <td class="action-cell">
+                                        <button class="btn-action alert" title="需要关注"><i class="fas fa-exclamation"></i></button>
+                                    </td>
+                                </tr>
+                                <tr>
+                                    <td class="product-cell">
+                                        <img src="https://picsum.photos/40/40?random=14" alt="">
+                                        <span>戴森 V15 Detect 吸尘器</span>
+                                    </td>
+                                    <td class="price-cell lowest">¥5,290</td>
+                                    <td class="price-cell">¥5,490</td>
+                                    <td class="price-cell">¥5,390</td>
+                                    <td class="diff-cell success">3.8%</td>
+                                    <td class="action-cell">
+                                        <button class="btn-action" title="调价建议"><i class="fas fa-magic"></i></button>
+                                    </td>
+                                </tr>
+                            </tbody>
+                        </table>
+                    </div>
+                </div>
+            </div>
+
+            <!-- AI定价建议 -->
+            <div class="pricing-card glass-card">
+                <div class="card-header">
+                    <h3><i class="fas fa-brain"></i> AI智能定价建议</h3>
+                    <span class="ai-powered"><i class="fas fa-sparkles"></i> AI驱动</span>
+                </div>
+                <div class="card-body">
+                    <div class="ai-suggestions-list">
+                        <div class="ai-suggestion-item">
+                            <div class="suggestion-header">
+                                <span class="suggestion-type optimize">优化建议</span>
+                                <span class="suggestion-impact">预计提升利润 +12%</span>
+                            </div>
+                            <div class="suggestion-body">
+                                <h4>iPhone 15 Pro Max 京东定价调整</h4>
+                                <p>建议将京东价格从 ¥9,999 调整至 ¥9,849，与淘宝保持50元价差，预计可提升销量15%</p>
+                                <div class="price-change">
+                                    <span class="old-price">¥9,999</span>
+                                    <i class="fas fa-arrow-right"></i>
+                                    <span class="new-price">¥9,849</span>
+                                </div>
+                            </div>
+                            <div class="suggestion-actions">
+                                <button class="btn btn-sm btn-primary">采纳建议</button>
+                                <button class="btn btn-sm btn-outline">查看分析</button>
+                                <button class="btn btn-sm btn-ghost">忽略</button>
+                            </div>
+                        </div>
+
+                        <div class="ai-suggestion-item">
+                            <div class="suggestion-header">
+                                <span class="suggestion-type alert">价格预警</span>
+                                <span class="suggestion-impact">竞争风险</span>
+                            </div>
+                            <div class="suggestion-body">
+                                <h4>MacBook Pro 拼多多价格异常</h4>
+                                <p>检测到拼多多价格低于成本价3%，可能存在窜货或假货风险，建议关注</p>
+                            </div>
+                            <div class="suggestion-actions">
+                                <button class="btn btn-sm btn-danger">立即处理</button>
+                                <button class="btn btn-sm btn-outline">详细报告</button>
+                            </div>
+                        </div>
+
+                        <div class="ai-suggestion-item">
+                            <div class="suggestion-header">
+                                <span class="suggestion-type promo">促销建议</span>
+                                <span class="suggestion-impact">双11专属</span>
+                            </div>
+                            <div class="suggestion-body">
+                                <h4>双11价格策略建议</h4>
+                                <p>基于历史数据分析，建议在11月10日20:00开始降价，降幅控制在8-12%，可最大化GMV</p>
+                            </div>
+                            <div class="suggestion-actions">
+                                <button class="btn btn-sm btn-primary">创建策略</button>
+                                <button class="btn btn-sm btn-outline">模拟测算</button>
+                            </div>
+                        </div>
+                    </div>
+                </div>
+            </div>
+
+            <!-- 价格趋势图 -->
+            <div class="pricing-card glass-card full-width">
+                <div class="card-header">
+                    <h3><i class="fas fa-chart-area"></i> 价格趋势分析</h3>
+                    <div class="chart-controls">
+                        <select class="chart-select">
+                            <option>iPhone 15 Pro Max</option>
+                            <option>华为 Mate 60 Pro+</option>
+                            <option>MacBook Pro 14寸</option>
+                        </select>
+                        <div class="time-range">
+                            <button class="active">7天</button>
+                            <button>30天</button>
+                            <button>90天</button>
+                        </div>
+                    </div>
+                </div>
+                <div class="card-body">
+                    <canvas id="priceTrendChart" height="250"></canvas>
+                </div>
+            </div>
+        </div>
+    </div>
+</div>

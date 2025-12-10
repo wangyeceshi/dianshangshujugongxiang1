@@ -1,0 +1,738 @@
+<!DOCTYPE html>
+<html lang="zh-CN">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>系统设置 - 云商汇</title>
+    <link rel="stylesheet" href="css/style.css">
+    <link rel="stylesheet" href="css/components.css">
+    <link rel="stylesheet" href="css/advanced.css">
+    <link href="https://fonts.googleapis.com/css2?family=Inter:wght@300;400;500;600;700;800&display=swap" rel="stylesheet">
+    <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.4.0/css/all.min.css">
+    <style>
+        .settings-container {
+            display: flex;
+            min-height: 100vh;
+            padding-top: 80px;
+        }
+        
+        .settings-sidebar {
+            width: 280px;
+            background: var(--bg-secondary);
+            border-right: 1px solid var(--border-color);
+            padding: 2rem 0;
+            position: fixed;
+            top: 80px;
+            bottom: 0;
+            overflow-y: auto;
+        }
+        
+        .settings-nav {
+            list-style: none;
+        }
+        
+        .settings-nav-item {
+            margin-bottom: 0.25rem;
+        }
+        
+        .settings-nav-link {
+            display: flex;
+            align-items: center;
+            gap: 0.75rem;
+            padding: 0.875rem 1.5rem;
+            color: var(--text-secondary);
+            text-decoration: none;
+            transition: all 0.2s;
+            border-left: 3px solid transparent;
+        }
+        
+        .settings-nav-link:hover {
+            background: rgba(255, 255, 255, 0.05);
+            color: var(--text-primary);
+        }
+        
+        .settings-nav-link.active {
+            background: rgba(102, 126, 234, 0.1);
+            color: var(--primary);
+            border-left-color: var(--primary);
+        }
+        
+        .settings-nav-link i {
+            width: 20px;
+            text-align: center;
+        }
+        
+        .nav-section-title {
+            padding: 1rem 1.5rem 0.5rem;
+            font-size: 0.75rem;
+            font-weight: 600;
+            color: var(--text-muted);
+            text-transform: uppercase;
+            letter-spacing: 1px;
+        }
+        
+        .settings-main {
+            flex: 1;
+            margin-left: 280px;
+            padding: 2rem;
+        }
+        
+        .settings-header {
+            margin-bottom: 2rem;
+        }
+        
+        .settings-header h1 {
+            font-size: 1.75rem;
+            font-weight: 700;
+            color: var(--text-primary);
+            margin-bottom: 0.5rem;
+        }
+        
+        .settings-header p {
+            color: var(--text-muted);
+        }
+        
+        .settings-section {
+            background: var(--bg-card);
+            border: 1px solid var(--border-color);
+            border-radius: var(--radius-xl);
+            margin-bottom: 1.5rem;
+            overflow: hidden;
+        }
+        
+        .section-header {
+            padding: 1.25rem 1.5rem;
+            border-bottom: 1px solid var(--border-color);
+            display: flex;
+            align-items: center;
+            justify-content: space-between;
+        }
+        
+        .section-header h2 {
+            font-size: 1.1rem;
+            font-weight: 600;
+            color: var(--text-primary);
+            display: flex;
+            align-items: center;
+            gap: 0.75rem;
+        }
+        
+        .section-header h2 i {
+            color: var(--primary);
+        }
+        
+        .section-body {
+            padding: 1.5rem;
+        }
+        
+        .setting-item {
+            display: flex;
+            align-items: center;
+            justify-content: space-between;
+            padding: 1rem 0;
+            border-bottom: 1px solid var(--border-color);
+        }
+        
+        .setting-item:last-child {
+            border-bottom: none;
+        }
+        
+        .setting-info {
+            flex: 1;
+        }
+        
+        .setting-info h3 {
+            font-size: 0.95rem;
+            font-weight: 500;
+            color: var(--text-primary);
+            margin-bottom: 0.25rem;
+        }
+        
+        .setting-info p {
+            font-size: 0.85rem;
+            color: var(--text-muted);
+        }
+        
+        .setting-control {
+            margin-left: 2rem;
+        }
+        
+        /* 开关样式 */
+        .switch {
+            position: relative;
+            width: 48px;
+            height: 26px;
+        }
+        
+        .switch input {
+            opacity: 0;
+            width: 0;
+            height: 0;
+        }
+        
+        .switch-slider {
+            position: absolute;
+            cursor: pointer;
+            inset: 0;
+            background: rgba(255, 255, 255, 0.1);
+            border-radius: 26px;
+            transition: 0.3s;
+        }
+        
+        .switch-slider::before {
+            content: '';
+            position: absolute;
+            width: 20px;
+            height: 20px;
+            left: 3px;
+            bottom: 3px;
+            background: white;
+            border-radius: 50%;
+            transition: 0.3s;
+        }
+        
+        .switch input:checked + .switch-slider {
+            background: var(--primary);
+        }
+        
+        .switch input:checked + .switch-slider::before {
+            transform: translateX(22px);
+        }
+        
+        /* 输入框样式 */
+        .form-input {
+            width: 100%;
+            padding: 0.75rem 1rem;
+            background: rgba(255, 255, 255, 0.05);
+            border: 1px solid var(--border-color);
+            border-radius: var(--radius-md);
+            color: var(--text-primary);
+            font-size: 0.95rem;
+            transition: all 0.2s;
+        }
+        
+        .form-input:focus {
+            outline: none;
+            border-color: var(--primary);
+            box-shadow: 0 0 0 3px rgba(102, 126, 234, 0.2);
+        }
+        
+        .form-group {
+            margin-bottom: 1.25rem;
+        }
+        
+        .form-label {
+            display: block;
+            font-size: 0.9rem;
+            font-weight: 500;
+            color: var(--text-secondary);
+            margin-bottom: 0.5rem;
+        }
+        
+        .form-row {
+            display: grid;
+            grid-template-columns: repeat(2, 1fr);
+            gap: 1rem;
+        }
+        
+        /* 选择框样式 */
+        .form-select {
+            width: 100%;
+            padding: 0.75rem 1rem;
+            background: rgba(255, 255, 255, 0.05);
+            border: 1px solid var(--border-color);
+            border-radius: var(--radius-md);
+            color: var(--text-primary);
+            font-size: 0.95rem;
+            cursor: pointer;
+        }
+        
+        .form-select option {
+            background: var(--bg-secondary);
+        }
+        
+        /* API密钥样式 */
+        .api-key-display {
+            display: flex;
+            align-items: center;
+            gap: 0.75rem;
+            padding: 0.75rem 1rem;
+            background: rgba(255, 255, 255, 0.03);
+            border: 1px solid var(--border-color);
+            border-radius: var(--radius-md);
+            font-family: monospace;
+        }
+        
+        .api-key-display code {
+            flex: 1;
+            color: var(--text-secondary);
+            font-size: 0.9rem;
+        }
+        
+        .api-key-display .btn-icon {
+            flex-shrink: 0;
+        }
+        
+        /* 平台连接卡片 */
+        .platform-connections {
+            display: grid;
+            grid-template-columns: repeat(auto-fill, minmax(280px, 1fr));
+            gap: 1rem;
+        }
+        
+        .platform-connection {
+            display: flex;
+            align-items: center;
+            gap: 1rem;
+            padding: 1rem;
+            background: rgba(255, 255, 255, 0.02);
+            border: 1px solid var(--border-color);
+            border-radius: var(--radius-lg);
+            transition: all 0.2s;
+        }
+        
+        .platform-connection:hover {
+            border-color: var(--primary);
+        }
+        
+        .platform-connection img {
+            width: 40px;
+            height: 40px;
+        }
+        
+        .platform-connection .info {
+            flex: 1;
+        }
+        
+        .platform-connection .name {
+            font-weight: 500;
+            color: var(--text-primary);
+        }
+        
+        .platform-connection .status {
+            font-size: 0.8rem;
+            color: var(--success);
+        }
+        
+        .platform-connection .status.disconnected {
+            color: var(--text-muted);
+        }
+        
+        /* 危险区域 */
+        .danger-zone {
+            border-color: rgba(245, 101, 101, 0.3);
+        }
+        
+        .danger-zone .section-header {
+            background: rgba(245, 101, 101, 0.05);
+        }
+        
+        .danger-zone .section-header h2 {
+            color: var(--danger);
+        }
+        
+        .danger-zone .section-header h2 i {
+            color: var(--danger);
+        }
+        
+        @media (max-width: 992px) {
+            .settings-sidebar {
+                display: none;
+            }
+            
+            .settings-main {
+                margin-left: 0;
+            }
+        }
+        
+        @media (max-width: 768px) {
+            .form-row {
+                grid-template-columns: 1fr;
+            }
+            
+            .setting-item {
+                flex-direction: column;
+                align-items: flex-start;
+                gap: 1rem;
+            }
+            
+            .setting-control {
+                margin-left: 0;
+            }
+        }
+    </style>
+</head>
+<body>
+    <!-- 导航栏 -->
+    <nav class="navbar scrolled">
+        <div class="nav-container">
+            <div class="nav-logo">
+                <a href="index.html" style="display: flex; align-items: center; gap: 0.75rem; text-decoration: none;">
+                    <div class="logo-icon">
+                        <i class="fas fa-cloud"></i>
+                    </div>
+                    <span class="logo-text">云商汇</span>
+                </a>
+            </div>
+            <div class="nav-actions">
+                <a href="index.html" class="btn btn-outline">
+                    <i class="fas fa-arrow-left"></i> 返回首页
+                </a>
+            </div>
+        </div>
+    </nav>
+
+    <div class="settings-container">
+        <!-- 侧边栏 -->
+        <aside class="settings-sidebar">
+            <ul class="settings-nav">
+                <li class="nav-section-title">账户</li>
+                <li class="settings-nav-item">
+                    <a href="#profile" class="settings-nav-link active">
+                        <i class="fas fa-user"></i> 个人资料
+                    </a>
+                </li>
+                <li class="settings-nav-item">
+                    <a href="#security" class="settings-nav-link">
+                        <i class="fas fa-shield-alt"></i> 安全设置
+                    </a>
+                </li>
+                <li class="settings-nav-item">
+                    <a href="#notifications" class="settings-nav-link">
+                        <i class="fas fa-bell"></i> 通知设置
+                    </a>
+                </li>
+                
+                <li class="nav-section-title">平台</li>
+                <li class="settings-nav-item">
+                    <a href="#connections" class="settings-nav-link">
+                        <i class="fas fa-plug"></i> 平台连接
+                    </a>
+                </li>
+                <li class="settings-nav-item">
+                    <a href="#api" class="settings-nav-link">
+                        <i class="fas fa-key"></i> API密钥
+                    </a>
+                </li>
+                <li class="settings-nav-item">
+                    <a href="#sync" class="settings-nav-link">
+                        <i class="fas fa-sync"></i> 同步设置
+                    </a>
+                </li>
+                
+                <li class="nav-section-title">系统</li>
+                <li class="settings-nav-item">
+                    <a href="#appearance" class="settings-nav-link">
+                        <i class="fas fa-palette"></i> 外观设置
+                    </a>
+                </li>
+                <li class="settings-nav-item">
+                    <a href="#language" class="settings-nav-link">
+                        <i class="fas fa-globe"></i> 语言与地区
+                    </a>
+                </li>
+                <li class="settings-nav-item">
+                    <a href="#danger" class="settings-nav-link">
+                        <i class="fas fa-exclamation-triangle"></i> 危险操作
+                    </a>
+                </li>
+            </ul>
+        </aside>
+
+        <!-- 主内容区 -->
+        <main class="settings-main">
+            <div class="settings-header">
+                <h1>系统设置</h1>
+                <p>管理您的账户、平台连接和系统偏好设置</p>
+            </div>
+
+            <!-- 个人资料 -->
+            <section class="settings-section" id="profile">
+                <div class="section-header">
+                    <h2><i class="fas fa-user"></i> 个人资料</h2>
+                </div>
+                <div class="section-body">
+                    <div class="form-row">
+                        <div class="form-group">
+                            <label class="form-label">用户名</label>
+                            <input type="text" class="form-input" value="admin" placeholder="请输入用户名">
+                        </div>
+                        <div class="form-group">
+                            <label class="form-label">邮箱</label>
+                            <input type="email" class="form-input" value="admin@yunshang.com" placeholder="请输入邮箱">
+                        </div>
+                    </div>
+                    <div class="form-row">
+                        <div class="form-group">
+                            <label class="form-label">手机号</label>
+                            <input type="tel" class="form-input" value="138****8888" placeholder="请输入手机号">
+                        </div>
+                        <div class="form-group">
+                            <label class="form-label">所属企业</label>
+                            <input type="text" class="form-input" value="云商汇科技有限公司" placeholder="请输入企业名称">
+                        </div>
+                    </div>
+                    <button class="btn btn-primary">保存更改</button>
+                </div>
+            </section>
+
+            <!-- 安全设置 -->
+            <section class="settings-section" id="security">
+                <div class="section-header">
+                    <h2><i class="fas fa-shield-alt"></i> 安全设置</h2>
+                </div>
+                <div class="section-body">
+                    <div class="setting-item">
+                        <div class="setting-info">
+                            <h3>双因素认证</h3>
+                            <p>启用双因素认证以增强账户安全性</p>
+                        </div>
+                        <div class="setting-control">
+                            <label class="switch">
+                                <input type="checkbox" checked>
+                                <span class="switch-slider"></span>
+                            </label>
+                        </div>
+                    </div>
+                    <div class="setting-item">
+                        <div class="setting-info">
+                            <h3>登录提醒</h3>
+                            <p>当账户在新设备登录时发送邮件通知</p>
+                        </div>
+                        <div class="setting-control">
+                            <label class="switch">
+                                <input type="checkbox" checked>
+                                <span class="switch-slider"></span>
+                            </label>
+                        </div>
+                    </div>
+                    <div class="setting-item">
+                        <div class="setting-info">
+                            <h3>修改密码</h3>
+                            <p>上次修改时间：30天前</p>
+                        </div>
+                        <div class="setting-control">
+                            <button class="btn btn-outline">修改密码</button>
+                        </div>
+                    </div>
+                </div>
+            </section>
+
+            <!-- 通知设置 -->
+            <section class="settings-section" id="notifications">
+                <div class="section-header">
+                    <h2><i class="fas fa-bell"></i> 通知设置</h2>
+                </div>
+                <div class="section-body">
+                    <div class="setting-item">
+                        <div class="setting-info">
+                            <h3>库存预警通知</h3>
+                            <p>当库存低于阈值时发送通知</p>
+                        </div>
+                        <div class="setting-control">
+                            <label class="switch">
+                                <input type="checkbox" checked>
+                                <span class="switch-slider"></span>
+                            </label>
+                        </div>
+                    </div>
+                    <div class="setting-item">
+                        <div class="setting-info">
+                            <h3>价格变动通知</h3>
+                            <p>当监控商品价格变动时发送通知</p>
+                        </div>
+                        <div class="setting-control">
+                            <label class="switch">
+                                <input type="checkbox" checked>
+                                <span class="switch-slider"></span>
+                            </label>
+                        </div>
+                    </div>
+                    <div class="setting-item">
+                        <div class="setting-info">
+                            <h3>AI建议通知</h3>
+                            <p>当AI生成新的策略建议时发送通知</p>
+                        </div>
+                        <div class="setting-control">
+                            <label class="switch">
+                                <input type="checkbox">
+                                <span class="switch-slider"></span>
+                            </label>
+                        </div>
+                    </div>
+                    <div class="setting-item">
+                        <div class="setting-info">
+                            <h3>系统公告</h3>
+                            <p>接收平台更新和维护通知</p>
+                        </div>
+                        <div class="setting-control">
+                            <label class="switch">
+                                <input type="checkbox" checked>
+                                <span class="switch-slider"></span>
+                            </label>
+                        </div>
+                    </div>
+                </div>
+            </section>
+
+            <!-- 平台连接 -->
+            <section class="settings-section" id="connections">
+                <div class="section-header">
+                    <h2><i class="fas fa-plug"></i> 平台连接</h2>
+                    <button class="btn btn-sm btn-primary"><i class="fas fa-plus"></i> 添加平台</button>
+                </div>
+                <div class="section-body">
+                    <div class="platform-connections">
+                        <div class="platform-connection">
+                            <img src="https://img.icons8.com/color/48/jd.png" alt="京东">
+                            <div class="info">
+                                <div class="name">京东商城</div>
+                                <div class="status"><i class="fas fa-check-circle"></i> 已连接</div>
+                            </div>
+                            <button class="btn btn-sm btn-outline">管理</button>
+                        </div>
+                        <div class="platform-connection">
+                            <img src="https://img.icons8.com/color/48/taobao.png" alt="淘宝">
+                            <div class="info">
+                                <div class="name">淘宝天猫</div>
+                                <div class="status"><i class="fas fa-check-circle"></i> 已连接</div>
+                            </div>
+                            <button class="btn btn-sm btn-outline">管理</button>
+                        </div>
+                        <div class="platform-connection">
+                            <img src="https://img.icons8.com/color/48/pinduoduo.png" alt="拼多多">
+                            <div class="info">
+                                <div class="name">拼多多</div>
+                                <div class="status"><i class="fas fa-check-circle"></i> 已连接</div>
+                            </div>
+                            <button class="btn btn-sm btn-outline">管理</button>
+                        </div>
+                        <div class="platform-connection">
+                            <img src="https://img.icons8.com/color/48/amazon.png" alt="亚马逊">
+                            <div class="info">
+                                <div class="name">亚马逊中国</div>
+                                <div class="status disconnected"><i class="fas fa-times-circle"></i> 未连接</div>
+                            </div>
+                            <button class="btn btn-sm btn-primary">连接</button>
+                        </div>
+                    </div>
+                </div>
+            </section>
+
+            <!-- API密钥 -->
+            <section class="settings-section" id="api">
+                <div class="section-header">
+                    <h2><i class="fas fa-key"></i> API密钥</h2>
+                    <button class="btn btn-sm btn-primary"><i class="fas fa-plus"></i> 生成新密钥</button>
+                </div>
+                <div class="section-body">
+                    <div class="form-group">
+                        <label class="form-label">API Key</label>
+                        <div class="api-key-display">
+                            <code>ys_live_****************************a1b2</code>
+                            <button class="btn-icon" title="复制"><i class="fas fa-copy"></i></button>
+                            <button class="btn-icon" title="显示"><i class="fas fa-eye"></i></button>
+                        </div>
+                    </div>
+                    <div class="form-group">
+                        <label class="form-label">API Secret</label>
+                        <div class="api-key-display">
+                            <code>••••••••••••••••••••••••••••••••</code>
+                            <button class="btn-icon" title="复制"><i class="fas fa-copy"></i></button>
+                            <button class="btn-icon" title="显示"><i class="fas fa-eye"></i></button>
+                        </div>
+                    </div>
+                    <p style="color: var(--text-muted); font-size: 0.85rem; margin-top: 1rem;">
+                        <i class="fas fa-info-circle"></i> 请妥善保管您的API密钥，不要在公开场合泄露
+                    </p>
+                </div>
+            </section>
+
+            <!-- 外观设置 -->
+            <section class="settings-section" id="appearance">
+                <div class="section-header">
+                    <h2><i class="fas fa-palette"></i> 外观设置</h2>
+                </div>
+                <div class="section-body">
+                    <div class="setting-item">
+                        <div class="setting-info">
+                            <h3>深色模式</h3>
+                            <p>使用深色主题以减少眼睛疲劳</p>
+                        </div>
+                        <div class="setting-control">
+                            <label class="switch">
+                                <input type="checkbox" checked>
+                                <span class="switch-slider"></span>
+                            </label>
+                        </div>
+                    </div>
+                    <div class="setting-item">
+                        <div class="setting-info">
+                            <h3>紧凑模式</h3>
+                            <p>减少界面间距，显示更多内容</p>
+                        </div>
+                        <div class="setting-control">
+                            <label class="switch">
+                                <input type="checkbox">
+                                <span class="switch-slider"></span>
+                            </label>
+                        </div>
+                    </div>
+                    <div class="form-group" style="margin-top: 1rem;">
+                        <label class="form-label">主题色</label>
+                        <div style="display: flex; gap: 0.75rem;">
+                            <button style="width: 36px; height: 36px; border-radius: 50%; background: linear-gradient(135deg, #667eea, #764ba2); border: 3px solid white; cursor: pointer;"></button>
+                            <button style="width: 36px; height: 36px; border-radius: 50%; background: linear-gradient(135deg, #48bb78, #38b2ac); border: 2px solid transparent; cursor: pointer;"></button>
+                            <button style="width: 36px; height: 36px; border-radius: 50%; background: linear-gradient(135deg, #ed8936, #dd6b20); border: 2px solid transparent; cursor: pointer;"></button>
+                            <button style="width: 36px; height: 36px; border-radius: 50%; background: linear-gradient(135deg, #e53e3e, #c53030); border: 2px solid transparent; cursor: pointer;"></button>
+                        </div>
+                    </div>
+                </div>
+            </section>
+
+            <!-- 危险操作 -->
+            <section class="settings-section danger-zone" id="danger">
+                <div class="section-header">
+                    <h2><i class="fas fa-exclamation-triangle"></i> 危险操作</h2>
+                </div>
+                <div class="section-body">
+                    <div class="setting-item">
+                        <div class="setting-info">
+                            <h3>清除所有数据</h3>
+                            <p>删除所有同步数据和缓存，此操作不可恢复</p>
+                        </div>
+                        <div class="setting-control">
+                            <button class="btn btn-outline" style="border-color: var(--danger); color: var(--danger);">清除数据</button>
+                        </div>
+                    </div>
+                    <div class="setting-item">
+                        <div class="setting-info">
+                            <h3>注销账户</h3>
+                            <p>永久删除您的账户和所有相关数据</p>
+                        </div>
+                        <div class="setting-control">
+                            <button class="btn" style="background: var(--danger); color: white;">注销账户</button>
+                        </div>
+                    </div>
+                </div>
+            </section>
+        </main>
+    </div>
+
+    <script>
+        // 侧边栏导航
+        document.querySelectorAll('.settings-nav-link').forEach(link => {
+            link.addEventListener('click', function(e) {
+                e.preventDefault();
+                document.querySelectorAll('.settings-nav-link').forEach(l => l.classList.remove('active'));
+                this.classList.add('active');
+                
+                const target = document.querySelector(this.getAttribute('href'));
+                if (target) {
+                    target.scrollIntoView({ behavior: 'smooth', block: 'start' });
+                }
+            });
+        });
+    </script>
+</body>
+</html>

@@ -1,0 +1,248 @@
+<!-- 流量共享面板内容 -->
+<div class="tab-content" id="traffic">
+    <div class="traffic-panel">
+        <!-- 流量概览 -->
+        <div class="traffic-overview">
+            <div class="traffic-main-stat glass-card">
+                <div class="main-stat-header">
+                    <h3>实时流量池</h3>
+                    <span class="live-indicator"><span class="pulse-dot"></span> 实时</span>
+                </div>
+                <div class="main-stat-value">
+                    <span class="big-number" id="liveTraffic">2,456,789</span>
+                    <span class="unit">UV/分钟</span>
+                </div>
+                <div class="main-stat-chart">
+                    <canvas id="miniTrafficChart" height="60"></canvas>
+                </div>
+            </div>
+            <div class="traffic-sub-stats">
+                <div class="sub-stat glass-card">
+                    <i class="fas fa-arrow-circle-right"></i>
+                    <div class="stat-content">
+                        <span class="value">1.2亿</span>
+                        <span class="label">今日流入</span>
+                    </div>
+                </div>
+                <div class="sub-stat glass-card">
+                    <i class="fas fa-arrow-circle-left"></i>
+                    <div class="stat-content">
+                        <span class="value">8,900万</span>
+                        <span class="label">今日流出</span>
+                    </div>
+                </div>
+                <div class="sub-stat glass-card">
+                    <i class="fas fa-exchange-alt"></i>
+                    <div class="stat-content">
+                        <span class="value">3,100万</span>
+                        <span class="label">净流入</span>
+                    </div>
+                </div>
+                <div class="sub-stat glass-card">
+                    <i class="fas fa-percentage"></i>
+                    <div class="stat-content">
+                        <span class="value">12.5%</span>
+                        <span class="label">转化率</span>
+                    </div>
+                </div>
+            </div>
+        </div>
+
+        <div class="traffic-grid">
+            <!-- 流量分发配置 -->
+            <div class="traffic-card glass-card">
+                <div class="card-header">
+                    <h3><i class="fas fa-random"></i> 智能流量分发</h3>
+                    <div class="toggle-switch">
+                        <input type="checkbox" id="autoDistribute" checked>
+                        <label for="autoDistribute">自动分发</label>
+                    </div>
+                </div>
+                <div class="card-body">
+                    <div class="distribution-config">
+                        <div class="platform-distribution">
+                            <div class="platform-row">
+                                <div class="platform-info">
+                                    <img src="https://img.icons8.com/color/32/jd.png" alt="京东">
+                                    <span>京东</span>
+                                </div>
+                                <div class="distribution-slider">
+                                    <input type="range" min="0" max="100" value="35" class="slider">
+                                    <span class="slider-value">35%</span>
+                                </div>
+                                <div class="distribution-stats">
+                                    <span class="incoming">↓ 4,200万</span>
+                                    <span class="outgoing">↑ 3,100万</span>
+                                </div>
+                            </div>
+                            <div class="platform-row">
+                                <div class="platform-info">
+                                    <img src="https://img.icons8.com/color/32/taobao.png" alt="淘宝">
+                                    <span>淘宝</span>
+                                </div>
+                                <div class="distribution-slider">
+                                    <input type="range" min="0" max="100" value="40" class="slider">
+                                    <span class="slider-value">40%</span>
+                                </div>
+                                <div class="distribution-stats">
+                                    <span class="incoming">↓ 4,800万</span>
+                                    <span class="outgoing">↑ 3,500万</span>
+                                </div>
+                            </div>
+                            <div class="platform-row">
+                                <div class="platform-info">
+                                    <img src="https://img.icons8.com/color/32/pinduoduo.png" alt="拼多多">
+                                    <span>拼多多</span>
+                                </div>
+                                <div class="distribution-slider">
+                                    <input type="range" min="0" max="100" value="25" class="slider">
+                                    <span class="slider-value">25%</span>
+                                </div>
+                                <div class="distribution-stats">
+                                    <span class="incoming">↓ 3,000万</span>
+                                    <span class="outgoing">↑ 2,300万</span>
+                                </div>
+                            </div>
+                        </div>
+                        <div class="distribution-actions">
+                            <button class="btn btn-primary"><i class="fas fa-save"></i> 保存配置</button>
+                            <button class="btn btn-outline"><i class="fas fa-undo"></i> 重置</button>
+                        </div>
+                    </div>
+                </div>
+            </div>
+
+            <!-- 流量来源分析 -->
+            <div class="traffic-card glass-card">
+                <div class="card-header">
+                    <h3><i class="fas fa-sitemap"></i> 流量来源分析</h3>
+                </div>
+                <div class="card-body">
+                    <div class="source-analysis">
+                        <div class="source-chart">
+                            <canvas id="sourceChart" height="200"></canvas>
+                        </div>
+                        <div class="source-legend">
+                            <div class="legend-item">
+                                <span class="dot" style="background: #667eea"></span>
+                                <span class="name">搜索引擎</span>
+                                <span class="value">35%</span>
+                            </div>
+                            <div class="legend-item">
+                                <span class="dot" style="background: #764ba2"></span>
+                                <span class="name">社交媒体</span>
+                                <span class="value">28%</span>
+                            </div>
+                            <div class="legend-item">
+                                <span class="dot" style="background: #f093fb"></span>
+                                <span class="name">直接访问</span>
+                                <span class="value">22%</span>
+                            </div>
+                            <div class="legend-item">
+                                <span class="dot" style="background: #48bb78"></span>
+                                <span class="name">广告投放</span>
+                                <span class="value">10%</span>
+                            </div>
+                            <div class="legend-item">
+                                <span class="dot" style="background: #ecc94b"></span>
+                                <span class="name">其他</span>
+                                <span class="value">5%</span>
+                            </div>
+                        </div>
+                    </div>
+                </div>
+            </div>
+
+            <!-- 实时流量地图 -->
+            <div class="traffic-card glass-card full-width">
+                <div class="card-header">
+                    <h3><i class="fas fa-globe"></i> 实时流量地图</h3>
+                    <div class="map-controls">
+                        <button class="active">中国</button>
+                        <button>全球</button>
+                    </div>
+                </div>
+                <div class="card-body">
+                    <div class="traffic-map">
+                        <div class="map-container" id="trafficMap">
+                            <!-- 地图热点 -->
+                            <div class="hotspot" style="top: 25%; left: 55%;" data-city="北京" data-traffic="2,345万">
+                                <div class="hotspot-pulse"></div>
+                                <div class="hotspot-core"></div>
+                            </div>
+                            <div class="hotspot large" style="top: 45%; left: 65%;" data-city="上海" data-traffic="3,456万">
+                                <div class="hotspot-pulse"></div>
+                                <div class="hotspot-core"></div>
+                            </div>
+                            <div class="hotspot" style="top: 65%; left: 52%;" data-city="广州" data-traffic="1,890万">
+                                <div class="hotspot-pulse"></div>
+                                <div class="hotspot-core"></div>
+                            </div>
+                            <div class="hotspot medium" style="top: 68%; left: 55%;" data-city="深圳" data-traffic="2,100万">
+                                <div class="hotspot-pulse"></div>
+                                <div class="hotspot-core"></div>
+                            </div>
+                            <div class="hotspot medium" style="top: 48%; left: 62%;" data-city="杭州" data-traffic="1,567万">
+                                <div class="hotspot-pulse"></div>
+                                <div class="hotspot-core"></div>
+                            </div>
+                            <div class="hotspot" style="top: 40%; left: 48%;" data-city="成都" data-traffic="987万">
+                                <div class="hotspot-pulse"></div>
+                                <div class="hotspot-core"></div>
+                            </div>
+                            <div class="hotspot" style="top: 55%; left: 58%;" data-city="武汉" data-traffic="756万">
+                                <div class="hotspot-pulse"></div>
+                                <div class="hotspot-core"></div>
+                            </div>
+                            
+                            <!-- 流量连线 -->
+                            <svg class="flow-lines" viewBox="0 0 100 100" preserveAspectRatio="none">
+                                <path class="flow-line" d="M55,25 Q60,35 65,45" />
+                                <path class="flow-line" d="M65,45 Q60,55 52,65" />
+                                <path class="flow-line" d="M55,25 Q50,45 48,40" />
+                                <path class="flow-line" d="M65,45 Q63,50 62,48" />
+                            </svg>
+                        </div>
+                        <div class="map-stats">
+                            <div class="map-stat-item">
+                                <span class="city">上海</span>
+                                <div class="bar-container">
+                                    <div class="bar" style="width: 100%"></div>
+                                </div>
+                                <span class="traffic">3,456万</span>
+                            </div>
+                            <div class="map-stat-item">
+                                <span class="city">北京</span>
+                                <div class="bar-container">
+                                    <div class="bar" style="width: 68%"></div>
+                                </div>
+                                <span class="traffic">2,345万</span>
+                            </div>
+                            <div class="map-stat-item">
+                                <span class="city">深圳</span>
+                                <div class="bar-container">
+                                    <div class="bar" style="width: 61%"></div>
+                                </div>
+                                <span class="traffic">2,100万</span>
+                            </div>
+                            <div class="map-stat-item">
+                                <span class="city">广州</span>
+                                <div class="bar-container">
+                                    <div class="bar" style="width: 55%"></div>
+                                </div>
+                                <span class="traffic">1,890万</span>
+                            </div>
+                            <div class="map-stat-item">
+                                <span class="city">杭州</span>
+                                <div class="bar-container">
+                                    <div class="bar" style="width: 45%"></div>
+                                </div>
+                                <span class="traffic">1,567万</span>
+                            </div>
+                        </div>
+                    </div>
+                </div>
+            </div>
+        </div>
+    </div>
+</div>
